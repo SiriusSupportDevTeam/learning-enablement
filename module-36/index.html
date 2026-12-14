@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FUEL Deep Dive | Sirius Mastery</title>
+<meta name="claude:search" content="Interactive training course for support agents on the FUEL account portfolio. Covers account directory, shared workflows, troubleshooting, escalation, a quiz and curated links. Colorful fuel-gauge themed e-learning module, similar to a gamified onboarding course.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&display=swap">
+<style>
+:root{--bg:#eef2f6;--card:#fff;--tx:#14202e;--mu:#5b6a7c;--ln:#d5dde6;--am:#f5a300;--amt:#9a5b00;--te:#0e8f84;--rd:#c8452f;--ok:#1f8a4c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1624;--card:#14233a;--tx:#e8eef6;--mu:#9fb0c4;--ln:#27405f;--amt:#ffc247;--te:#35d0c1;--rd:#ff7a62;--ok:#4cd98a}}
+:root[data-theme="dark"]{--bg:#0c1624;--card:#14233a;--tx:#e8eef6;--mu:#9fb0c4;--ln:#27405f;--amt:#ffc247;--te:#35d0c1;--rd:#ff7a62;--ok:#4cd98a}
+html{height:100%;scroll-padding-top:70px}*{box-sizing:border-box}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,7vw,64px);font-weight:800}h2{font-size:clamp(26px,4vw,36px);margin-bottom:6px}h3{font-size:19px}
+a{color:var(--te);font-weight:600}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--am);outline-offset:2px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--ln);display:flex;gap:6px;overflow-x:auto;padding:10px 14px}
+nav button{white-space:nowrap;border:1px solid var(--ln);background:var(--card);border-radius:99px;padding:8px 14px;font-weight:600}
+nav button[aria-current=true]{background:var(--am);border-color:var(--am);color:#1a1200}
+main{max-width:1000px;margin:auto;padding:22px 16px 60px}
+section[hidden]{display:none}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;margin-bottom:26px}
+.lead{color:var(--mu);font-size:18px;max-width:46ch}
+.gauge{background:var(--card);border:1px solid var(--ln);border-radius:24px;padding:16px;text-align:center}
+.gauge svg{width:100%;max-width:300px}.gauge p{margin:4px 0 0;color:var(--mu);font-size:14px}
+.pump{width:110px;float:right;margin:0 0 0 10px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.mod{border:1px solid var(--ln);background:var(--card);border-radius:18px;padding:16px;text-align:left;display:grid;gap:6px;transition:transform .15s}
+.mod:hover{transform:translateY(-3px)}.mod span{font-size:34px}.mod small{color:var(--mu)}
+.mod:nth-child(odd){border-top:5px solid var(--am)}.mod:nth-child(even){border-top:5px solid var(--te)}
+.box{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:18px;margin:16px 0}
+.sub{color:var(--mu);margin:0 0 16px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+input[type=search]{flex:1;min-width:180px;padding:11px 14px;border-radius:12px;border:1px solid var(--ln);background:var(--card);color:var(--tx);font:inherit}
+.acct{border:1px solid var(--ln);background:var(--card);border-radius:16px;padding:14px;text-align:left;display:block;width:100%}
+.acct .e{font-size:36px;display:block}.acct b{display:block}.acct .more{display:none;margin-top:8px;font-size:14px;color:var(--mu)}
+.acct[aria-expanded=true]{background:color-mix(in srgb,var(--am) 16%,var(--card));grid-column:span 2}
+.acct[aria-expanded=true] .more{display:block}.tag{font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;background:var(--ln)}
+.tag.k{background:var(--te);color:#04201d}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--ln);background:var(--card);border-radius:12px;padding:10px 14px;font-weight:600}
+.chip.used{opacity:.35}.slot{min-height:46px;display:flex;flex-wrap:wrap;gap:6px;padding:10px;border:2px dashed var(--ln);border-radius:14px;margin:12px 0}
+.slot .chip{background:color-mix(in srgb,var(--te) 18%,var(--card))}
+.btn{border:0;background:var(--am);color:#1a1200;border-radius:12px;padding:10px 18px;font-weight:700}
+.btn.g{background:var(--card);border:1px solid var(--ln);color:var(--tx)}
+.opts{display:grid;gap:8px;margin:12px 0}
+.opt{text-align:left;border:1px solid var(--ln);background:var(--card);border-radius:12px;padding:12px 14px}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,var(--card))}
+.opt.wrong{border-color:var(--rd);background:color-mix(in srgb,var(--rd) 18%,var(--card))}
+.fb{font-weight:600;min-height:1.5em}
+.cycle{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cycle button{border:2px solid var(--ln);background:var(--card);border-radius:99px;padding:8px 14px;font-weight:600}
+.cycle button[aria-pressed=true]{border-color:var(--am);background:var(--am);color:#1a1200}
+.scene{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.scene>div{border-radius:16px;padding:14px;background:color-mix(in srgb,var(--te) 14%,var(--card));border:1px solid var(--ln)}
+.scene>div+div{background:color-mix(in srgb,var(--am) 16%,var(--card))}
+label.ck{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--ln)}
+label.ck input{width:20px;height:20px;accent-color:var(--te)}
+pre{white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,monospace;background:var(--bg);border-radius:12px;padding:12px;margin:12px 0 0}
+.meter{height:10px;border-radius:9px;background:var(--ln);overflow:hidden}.meter i{display:block;height:100%;background:var(--te);transition:width .3s}
+.res{display:grid;grid-template-columns:48px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--ln)}.res .e{font-size:34px}
+.res p{margin:2px 0;color:var(--mu);font-size:14px}
+.bd{display:grid;place-items:center;height:70px;border-radius:12px;color:#fff;font:800 26px "Bricolage Grotesque",system-ui,sans-serif;margin-bottom:8px;position:relative;letter-spacing:.02em}.bd small{position:absolute;top:4px;right:7px;font-size:17px}
+@media(max-width:700px){.hero,.scene{grid-template-columns:1fr}.acct[aria-expanded=true]{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<nav id="nav" aria-label="Course sections"></nav>
+<main>
+<section id="home">
+ <div class="hero"><div>
+  <svg class="pump" viewBox="0 0 120 150" role="img" aria-label="Illustration of a fuel pump"><rect x="8" y="136" width="84" height="9" rx="4" fill="#27405f"/><rect x="16" y="8" width="68" height="128" rx="12" fill="#f5a300"/><rect x="26" y="20" width="48" height="34" rx="6" fill="#0c1624"/><text x="50" y="43" text-anchor="middle" font-size="16" font-weight="800" fill="#35d0c1" font-family="system-ui">FUEL</text><rect x="26" y="66" width="48" height="8" rx="4" fill="#fff3cf"/><rect x="26" y="84" width="48" height="8" rx="4" fill="#fff3cf"/><path d="M84 60h12q14 0 14 14v40q0 10-9 10" fill="none" stroke="#14202e" stroke-width="6" stroke-linecap="round"/><rect x="96" y="118" width="20" height="9" rx="3" fill="#14202e"/></svg>
+  <h1>Sirius Mastery: FUEL Deep Dive</h1>
+  <p class="lead">Know the account. Find the right information. Follow the right process. Take ownership. ⛽ A hands-on tour of the FUEL portfolio, built from the course outline.</p></div>
+  <div class="gauge"><svg viewBox="0 0 200 120" role="img" aria-label="Progress gauge from Empty to Full"><path d="M20 100A80 80 0 0 1 180 100" fill="none" stroke="var(--ln)" stroke-width="16" stroke-linecap="round" pathLength="100"/><path id="arc" d="M20 100A80 80 0 0 1 180 100" fill="none" stroke="var(--am)" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" style="transition:stroke-dasharray .5s"/><g id="needle" style="transform-origin:100px 100px;transform:rotate(-90deg);transition:transform .5s"><path d="M100 100L100 36" stroke="var(--tx)" stroke-width="4" stroke-linecap="round"/></g><circle cx="100" cy="100" r="8" fill="var(--tx)"/><text x="14" y="118" font-size="13" font-weight="800" fill="var(--mu)">E</text><text x="178" y="118" font-size="13" font-weight="800" fill="var(--mu)">F</text></svg>
+  <b id="pct">Tank: 0% full</b><p>Visit every section and ace the quiz to fill it up.</p></div></div>
+ <h2>Pick a module 🧭</h2><p class="sub">The five modules from the outline, plus a links shelf.</p>
+ <div class="grid" id="mods"></div>
+</section>
+
+<section id="accounts" hidden>
+ <h2>🏢 Account directory</h2><p class="sub">Tap a card to open its profile. Teal “overview” tags show where the PDF or public sources give a safe one-liner. Everything else stays marked “profile pending” until the active portfolio is confirmed.</p>
+ <div class="tools"><input id="q" type="search" placeholder="Search accounts…" aria-label="Search accounts"><span class="tag" id="seen">0 of 17 opened</span></div>
+ <div class="grid" id="acctGrid"></div>
+ <div class="box"><h3>🔍 Spot the difference</h3><p class="sub">Same kind of request, different account.</p>
+  <div class="scene"><div><b>🏨 ResortPass</b><br>A customer wants to cancel a resort day pass.</div><div><b>🚗 AutoShack</b><br>A customer wants to return a purchased product.</div></div><div id="spot"></div></div>
+ <div class="box"><h3>🧾 Profile template</h3><p class="sub">Every account profile answers the same eight questions.</p><div class="chips" id="tmpl"></div></div>
+</section>
+
+<section id="workflow" hidden>
+ <h2>🔄 Shared workflow</h2><p class="sub">Tap the steps of a standard support interaction in the right order.</p>
+ <div class="box"><div class="chips" id="steps"></div><div class="slot" id="slot" aria-live="polite"></div>
+ <div class="tools"><button class="btn" id="chk">Check order</button><button class="btn g" id="rst">Reset</button></div><p class="fb" id="wfb"></p></div>
+ <div class="box"><h3>💬 Communication framework</h3><div class="chips"><span class="chip">👂 Acknowledge</span><span class="chip">❓ Clarify</span><span class="chip">🔎 Investigate</span><span class="chip">✅ Respond</span><span class="chip">🤝 Confirm</span></div></div>
+ <div class="box"><h3>⚖️ Rule to remember</h3><p>Shared workflows create consistency, but the approved account-specific procedure wins whenever the two differ.</p></div>
+</section>
+
+<section id="trouble" hidden>
+ <h2>🛠️ Troubleshooting and escalation</h2><p class="sub">Understand first, guess never.</p>
+ <div class="box"><h3>The troubleshooting cycle</h3><div class="cycle" id="cyc"></div><p id="cycTx" style="margin-bottom:0"></p></div>
+ <div class="box"><h3>Five kinds of issue</h3><p class="sub">Starting points for investigation, not confirmed diagnoses.</p><div class="grid" id="types"></div></div>
+ <div class="box"><h3>📨 Build an escalation</h3><p class="sub">Tick what you would include. A useful escalation lets the next person continue without asking again.</p><div id="esc"></div>
+ <div class="meter" style="margin-top:12px"><i id="em" style="width:0"></i></div><pre id="note"></pre></div>
+</section>
+
+<section id="cap" hidden>
+ <h2>🎯 Capstone: the unhappy booking</h2><p class="sub">A seven-step case that uses the course scoring rubric. Each step maps to a weighted area, and a critical error fails you even with a high score.</p>
+ <div class="box" id="cp"></div>
+</section>
+
+<section id="quiz" hidden>
+ <h2>🏁 Mastery check</h2><p class="sub">Eight questions drawn from Modules 1 to 5. Pass mark: 80%.</p>
+ <div class="box" id="qz"></div>
+</section>
+
+<section id="links" hidden>
+ <h2>🔗 Links shelf</h2><p class="sub">Reading and watching from the curated list in the PDF, plus a few official sites. Open them in a new tab.</p>
+ <div class="box" id="lk"></div>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const SECS=[["home","🏠","Home"],["accounts","🏢","Accounts"],["workflow","🔄","Workflow"],["trouble","🛠️","Troubleshoot"],["cap","🎯","Capstone"],["quiz","🏁","Quiz"],["links","🔗","Links"]];
+const seen=new Set(["home"]);let best=0,total=8;
+function gauge(){const p=Math.round(((seen.size-1)/6*50)+best/total*50);$("#arc").setAttribute("stroke-dasharray",p+" 100");$("#needle").style.transform="rotate("+(-90+p*1.8)+"deg)";$("#pct").textContent="Tank: "+p+"% full"+(p>=100?" 🎉":"")}
+function show(id){seen.add(id);SECS.forEach(s=>$("#"+s[0]).hidden=s[0]!==id);[...$("#nav").children].forEach((b,i)=>b.setAttribute("aria-current",SECS[i][0]===id));gauge();scrollTo(0,0)}
+$("#nav").innerHTML=SECS.map(s=>`<button onclick="show('${s[0]}')">${s[1]} ${s[2]}</button>`).join("");
+const MODS=[["🌍","1. FUEL ecosystem","Who and what you support","accounts"],["📚","2. Account knowledge","Find and apply the right information","accounts"],["🔄","3. Shared workflows","Channels, tickets, ownership","workflow"],["🛠️","4. Troubleshooting","Investigate, resolve, escalate","trouble"],["🏆","5. Mastery assessment","Prove you can do it end to end","quiz"]];
+$("#mods").innerHTML=MODS.map(m=>`<button class="mod" onclick="show('${m[3]}')"><span>${m[0]}</span><b>${m[1]}</b><small>${m[2]}</small></button>`).join("");
+
+const A=[["iONNA","⚡","An electric vehicle fast-charging network.","https://www.ionna.com"],["Polycam","📸","A 3D scanning and capture app.","https://poly.cam"],["Flipper Remote","🎛️"],["First Art Gallery","🖼️"],["Life Supplies","🧴"],["CODE by Gentry","💻"],["Ambiance Transportation","🚐"],["Jolt","🔋"],["Matchabar","🍵","A matcha drinks and products brand.","https://matchabar.com"],["UnitedMasters","🎵","A music distribution platform for independent artists.","https://unitedmasters.com"],["ResortPass","🏨","Day passes to hotel and resort amenities. Typical inquiries: bookings, cancellations, amenities, access.","https://www.resortpass.com"],["Purdy & Figg","⚖️"],["Apex","🏔️"],["AutoShack","🚗","An auto parts retailer. Typical inquiries: orders, returns, product policies.","https://www.autoshack.com"],["Horizon Group USA","🛍️"],["HPH-Nobo","🏭"],["Fi-Barking Labs","🐕"]];
+const opened=new Set();
+function drawA(){const f=$("#q").value.toLowerCase();$("#acctGrid").innerHTML=A.map((a,i)=>a[0].toLowerCase().includes(f)?`<button class="acct" aria-expanded="${opened.has(i)}" onclick="tg(${i})"><span class="bd" style="background:linear-gradient(135deg,hsl(${i*47%360} 65% 42%),hsl(${(i*47+60)%360} 65% 30%))"><small>${a[1]}</small>${a[0].split(/[ -]/).map(w=>w[0]).join("").slice(0,3).toUpperCase()}</span><b>${a[0]}</b><span class="tag ${a[2]?"k":""}">${a[2]?"overview":"profile pending"}</span><span class="more">${a[2]?a[2]+(a[3]?` <a href="${a[3]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Official site ↗</a>`:""):"Add business overview, products, customers, common inquiries, channels and knowledge links from approved documentation."}<br><a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(a[0])}" target="_blank" rel="noopener" onclick="event.stopPropagation()">See product images ↗</a> <i>Illustrative only. Real policies come from the approved account docs.</i></span></button>`:"").join("");$("#seen").textContent=opened.size+" of 17 opened"}
+function tg(i){opened.has(i)?opened.delete(i):opened.add(i);drawA()}
+$("#q").oninput=drawA;drawA();
+$("#tmpl").innerHTML=["🏷️ Account name","🏢 Business overview","📦 Products and services","👥 Target customers","❓ Common inquiries","📞 Support channels","⚠️ Special considerations","📖 Knowledge resources"].map(t=>`<span class="chip">${t}</span>`).join("");
+
+function mcq(el,qs,done){let i=0,sc=0;const draw=()=>{if(i>=qs.length){el.innerHTML=`<h3>${sc} of ${qs.length} correct ${sc/qs.length>=.8?"🏆":"💪"}</h3><p>${sc/qs.length>=.8?"Pass! You are FUEL-ready.":"Review the sections and try again. The pass mark is 80%."}</p><button class="btn" id="again">Try again</button>`;done&&done(sc);$("#again").onclick=()=>{i=0;sc=0;draw()};return}
+const q=qs[i];el.innerHTML=`<div class="meter"><i style="width:${i/qs.length*100}%"></i></div><p><b>${qs.length>1?"Question "+(i+1)+" of "+qs.length:"Question"}</b></p><h3>${q[0]}</h3><div class="opts">${q[1].map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join("")}</div><p class="fb" id="f"></p>`;
+el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const j=+b.dataset.j;el.querySelectorAll(".opt").forEach((x,k)=>{x.disabled=true;if(k===q[2])x.classList.add("right")});if(j===q[2]){sc++}else b.classList.add("wrong");el.querySelector("#f").innerHTML=(j===q[2]?"✅ ":"❌ ")+q[3]+(qs.length>1||done?` <button class="btn" id="nx">${i+1<qs.length?"Next":"See score"}</button>`:"");const n=el.querySelector("#nx");if(n)n.onclick=()=>{i++;draw()}})};draw()}
+mcq($("#spot"),[["Why can’t one resolution fit both cases?",["Policies, workflows and escalation paths differ per account","Customers prefer different tones","Both use the same tools, so it is fine"],0,"Always verify the account, then check its approved documentation."]]);
+mcq($("#qz"),[["Why understand the whole FUEL portfolio?",["To memorize account names","To understand each business and its support requirements","To handle fewer customers"],1,"Different businesses have different expectations."],["Two accounts get similar inquiries. Same resolution?",["Yes, always","No, each account may have its own policies","Only if the customer asks"],1,"Similar inquiries do not mean identical solutions."],["A customer’s account is unclear. First step?",["Use the process of your most common account","Verify the customer and identify the account","Transfer at once"],1,"Identify the account before applying any policy."],["The knowledge base has no answer. Next step?",["Make a reasonable assumption","Borrow another account’s policy","Seek clarification or escalate via the correct channel"],2,"Never guess when guidance is missing."],["A shared workflow conflicts with an account procedure. Follow…",["The faster one","The approved account-specific procedure","What another agent did"],1,"Account-specific rules take precedence."],["When is a troubleshooting action successful?",["When you followed the steps","When you told the customer what to do","When the outcome is checked and confirmed resolved"],2,"A step is not a resolution until it is verified."],["A useful escalation includes…",["Only “please investigate”","Issue, impact, checks, actions, findings and next step","Just the customer’s name"],1,"Give the next person enough to continue."],["When can a case be closed?",["After you send a reply","When closure criteria are met and the work is documented","When the customer goes quiet"],1,"Confirm the outcome and document it first."]],s=>{best=Math.max(best,s);gauge()});
+
+const ST=["Receive the interaction","Identify and verify the account","Understand the request","Research and verify","Take the appropriate action","Document the interaction","Close or follow up"];
+let pick=[];const order=ST.map((_,i)=>i).sort((a,b)=>((a*5+3)%7)-((b*5+3)%7));
+function drawS(){$("#steps").innerHTML=order.map(i=>`<button class="chip ${pick.includes(i)?"used":""}" ${pick.includes(i)?"disabled":""} onclick="pick.push(${i});drawS()">${ST[i]}</button>`).join("");$("#slot").innerHTML=pick.length?pick.map((i,n)=>`<span class="chip">${n+1}. ${ST[i]}</span>`).join(""):"<span style='color:var(--mu)'>Your order appears here</span>"}
+$("#chk").onclick=()=>{const bad=pick.map((v,n)=>v===n?-1:n+1).filter(n=>n>0);$("#wfb").textContent=pick.length<7?"Pick all 7 steps first.":bad.length?"❌ Check step"+(bad.length>1?"s ":" ")+bad.join(", ")+". Remember: verify the account before researching a policy.":"✅ Perfect order. Account verification comes before any policy is applied."};
+$("#rst").onclick=()=>{pick=[];$("#wfb").textContent="";drawS()};drawS();
+
+const CY=[["👂","Understand","Listen and clarify what is happening."],["🧺","Gather","Collect account details, errors, dates and steps already tried."],["🔎","Investigate","Review approved resources and identify possible causes."],["🛠️","Apply","Follow the approved guide within your permissions."],["✅","Verify","Confirm the issue is actually resolved."],["📝","Document","Record findings, then close, monitor or escalate."]];
+$("#cyc").innerHTML=CY.map((c,i)=>`<button aria-pressed="${i===0}" onclick="cy(${i})">${c[0]} ${c[1]}</button>${i<5?"→":""}`).join("");
+function cy(i){[...$("#cyc").querySelectorAll("button")].forEach((b,j)=>b.setAttribute("aria-pressed",i===j));$("#cycTx").textContent=CY[i][2]}cy(0);
+const TY=[["🙋","Customer-side","Incorrect login details or incomplete information."],["📦","Product or service","Something is not working as expected."],["🖥️","Technical or system","An error, outage or application failure."],["🧩","Process-related","A booking or order step was not completed."],["🏷️","Account-specific","A particular account’s policy, setup or process."]];
+$("#types").innerHTML=TY.map(t=>`<button class="acct" aria-expanded="false" onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')!=='true')"><span class="e">${t[0]}</span><b>${t[1]}</b><span class="more">${t[2]}</span></button>`).join("");
+const EF=[["Account","the correct FUEL account"],["Customer or case","identifiers via approved processes"],["Issue","a clear description"],["Impact","what the customer cannot do"],["Investigation","checks and resources reviewed"],["Actions","steps already completed"],["Findings","errors and open questions"],["Next step","the help or decision needed"]];
+$("#esc").innerHTML=EF.map((f,i)=>`<label class="ck"><input type="checkbox" onchange="escU()"> <span><b>${f[0]}</b>: ${f[1]}</span></label>`).join("");
+function escU(){const c=[...$("#esc").querySelectorAll("input")].map(x=>x.checked);const n=c.filter(Boolean).length;$("#em").style.width=n/8*100+"%";$("#note").textContent="ESCALATION NOTE ("+n+"/8)\n"+EF.map((f,i)=>(c[i]?"✔ ":"○ ")+f[0]).join("\n")+"\n\n"+(n===8?"Complete. The next person can continue without asking again.":"Missing fields mean the receiver has to ask again.")}escU();
+
+const L=[["🧠","Multitasking: Switching costs","APA research summary on why switching tasks costs time and accuracy.","https://www.apa.org/topics/research/multitasking"],["🔍","Attention residue (Sophie Leroy)","Search for the research behind the idea that attention sticks to the last task.","https://www.google.com/search?q=Sophie+Leroy+attention+residue"],["📞","Cognitive overload in the contact center","ICMI article on working-memory limits for agents.","https://www.google.com/search?q=ICMI+cognitive+overload+contact+center"],["🎬","Video from the course list (1)","Multitasking explainer.","https://www.youtube.com/watch?v=fUe1NVjjASc"],["🎬","Video from the course list (2)","Multitasking explainer.","https://www.youtube.com/watch?v=IIGPKJRkVOQ"],["🎬","Video from the course list (3)","Multitasking explainer.","https://www.youtube.com/watch?v=eXe6G_X6hNc"],["⚡","iONNA","Official site.","https://www.ionna.com"],["🏨","ResortPass","Official site.","https://www.resortpass.com"],["🎵","UnitedMasters","Official site.","https://unitedmasters.com"]];
+$("#lk").innerHTML=L.map(l=>`<div class="res"><span class="e">${l[0]}</span><div><a href="${l[3]}" target="_blank" rel="noopener">${l[1]} ↗</a><p>${l[2]}</p></div></div>`).join("");
+const CP=[["Account identification",10,"A customer chats in: “My day pass was never confirmed and nobody has helped me.” No account is shown. What do you do first?",[["Use the process from the account you handle most",0,1],["Ask for the booking reference and verify the customer and account",2],["Transfer the chat right away",1]],"Identify and verify the account before applying anything."],["Knowledge base navigation",15,"It is a ResortPass booking. Where do you find the cancellation and refund rule?",[["From memory of a similar account",0,1],["The approved account knowledge base, checking it is current",2],["Whatever the last agent said",0]],"Use approved, current, account-specific documentation."],["Workflow and ticketing",15,"How do you set up the ticket?",[["Correct account, category and priority from approved criteria",2],["Leave it uncategorized for now",0],["Paste only the customer’s message",1]],"Accurate account, category and priority keep the case consistent."],["Troubleshooting",20,"The customer says no confirmation email arrived. Next?",[["Ask for dates, error messages and steps tried, then check the approved guide",2],["Reissue the booking immediately",0,1],["Tell them to rebook",1]],"Gather information first. Unverified changes are unauthorized actions."],["Resolution and escalation",15,"The guide does not cover this refund exception and approval is required.",[["Promise the refund to calm them down",0,1],["Escalate through the approved route with full context",2],["Close the ticket",0]],"Escalate with account, impact, checks, actions, findings and next step."],["Customer communication",10,"What do you tell the customer?",[["“Guaranteed fixed by tomorrow.”",0],["Acknowledge, explain next steps, promise nothing policy does not support",2],["“That is not my department.”",0]],"Set realistic expectations with approved service guidance."],["Documentation and ownership",15,"How do you close out your notes?",[["Account, issue, actions, findings, status, next steps and owner",2],["Just “escalated”",1],["Skip notes to save time",0]],"Good notes let the next person continue without asking again."]];
+let cp=[],ci=0;
+function cpDraw(){const el=$("#cp");if(ci>=CP.length){const sc=Math.round(CP.reduce((t,s,i)=>t+s[1]*cp[i].p/2,0)),cr=cp.some(x=>x.c);el.innerHTML=`<h3>Score: ${sc}% ${sc>=80&&!cr?"🏆 Pass":"🔁 Remediation"}</h3><p>${cr?"⚠️ A critical error (wrong account, unauthorized action or policy breach) needs remediation even with a high score.":sc>=80?"No critical errors and 80% or more: FUEL-ready.":"Below the 80% pass mark."}</p>`+CP.map((s,i)=>`<p style="margin:10px 0 2px">${s[0]} (${s[1]}%)${cp[i].c?" ⚠️":""}</p><div class="meter"><i style="width:${cp[i].p*50}%"></i></div>`).join("")+`<p><button class="btn" id="cr">Replay</button></p>`;$("#cr").onclick=()=>{ci=0;cp=[];cpDraw()};return}
+const s=CP[ci];el.innerHTML=`<div class="meter"><i style="width:${ci/CP.length*100}%"></i></div><p><span class="tag">${s[0]}, ${s[1]}% of score</span> Step ${ci+1} of ${CP.length}</p><h3>${s[2]}</h3><div class="opts">${s[3].map((o,j)=>`<button class="opt" data-j="${j}">${o[0]}</button>`).join("")}</div><p class="fb" id="cf"></p>`;
+el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const o=s[3][+b.dataset.j];cp[ci]={p:o[1],c:!!o[2]};el.querySelectorAll(".opt").forEach((x,k)=>{x.disabled=true;if(s[3][k][1]===2)x.classList.add("right")});if(o[1]<2)b.classList.add("wrong");$("#cf").innerHTML=(o[1]===2?"✅ ":o[2]?"⛔ Critical error. ":"⚠️ ")+s[4]+` <button class="btn" id="cn">${ci+1<CP.length?"Next":"See result"}</button>`;$("#cn").onclick=()=>{ci++;cpDraw()}})}
+cpDraw();
+show("home");
+</script></body></html>
