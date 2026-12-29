@@ -1,4 +1,4 @@
-```html
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--m:#B10F64;--m2:#8e0b50;--ink:#24141d;--soft:#4a3a43;--bg:#F2EFEA;--card:#fbf9f6;--line:#d9cfd4;--tint:#f6dce8;--ok:#1f7a4d}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}
+*{box-sizing:border-box}html{scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.65 'Open Sans',system-ui,sans-serif;overflow-x:hidden}
 h1,h2,h3{font-family:Montserrat,sans-serif;line-height:1.12;letter-spacing:-.02em;margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -223,9 +223,13 @@ const out=(n,h)=>{n.innerHTML=h;n.classList.remove('fade');void n.offsetWidth;n.
 const art=$('#art'),pat='101101010110111001110101011010100101'.split('');
 pat.forEach((p,i)=>{const c=el('i');art.append(c);if(p==='1')setTimeout(()=>c.classList.add('f'),300+i*70)});
 const secs=[...document.querySelectorAll('section')],links=[...document.querySelectorAll('nav a')];
-addEventListener('scroll',()=>{const h=document.documentElement;$('#bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
-let cur=null;secs.forEach(s=>{if(s.getBoundingClientRect().top<160)cur=s.id});links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
-const on=links.find(a=>a.classList.contains('on'));if(on)on.scrollIntoView({inline:'center',block:'nearest'})},{passive:true});
+const navIn=$('nav .in');
+addEventListener('scroll',()=>{const h=document.documentElement,max=h.scrollHeight-h.clientHeight;$('#bar').style.width=(max>0?h.scrollTop/max*100:0)+'%';
+let cur=null;secs.forEach(s=>{if(s.getBoundingClientRect().top<160)cur=s.id});
+links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
+const on=links.find(a=>a.classList.contains('on'));
+if(on&&on.dataset.shown!==cur){links.forEach(a=>delete a.dataset.shown);on.dataset.shown=cur;navIn.scrollTo({left:on.offsetLeft-navIn.clientWidth/2+on.offsetWidth/2,behavior:'smooth'})}},{passive:true});
+links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=document.getElementById(a.getAttribute('href').slice(1));if(t)window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-72,behavior:'smooth'})}));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(r=>io.observe(r));
 const ST=[["Identify","Spot it","First, get clear on what's wrong. Which cases are affected, and what's missing from them? No guessing, just a quick list."],
