@@ -1,0 +1,287 @@
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 5: Building Learning Agility and Adaptable Mindset</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--m:#B10F64;--m2:#8e0b50;--ink:#24141d;--soft:#4a3a43;--bg:#F2EFEA;--card:#fbf9f6;--line:#d9cfd4;--tint:#f6dce8;--ok:#1f7a4d}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.65 'Open Sans',system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Montserrat,sans-serif;line-height:1.12;letter-spacing:-.02em;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+.bar{position:fixed;top:0;left:0;height:5px;width:0;background:var(--m);z-index:60}
+nav.top{position:sticky;top:0;z-index:50;background:rgba(242,239,234,.96);border-bottom:1px solid var(--line)}
+nav.top .in{max-width:1080px;margin:auto;padding:10px 20px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;align-items:center}
+nav.top b{font:700 13px Montserrat;letter-spacing:.12em;color:var(--m);margin-right:10px;white-space:nowrap}
+nav.top a{white-space:nowrap;text-decoration:none;color:var(--soft);font-weight:600;font-size:14px;padding:6px 12px;border-radius:99px;border:1px solid transparent}
+nav.top a:hover{border-color:var(--line)}nav.top a.on{background:var(--m);color:#fff}
+.hero{max-width:1080px;margin:auto;padding:72px 20px 56px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.eyebrow{font:700 14px Montserrat;letter-spacing:.14em;text-transform:uppercase;color:var(--m)}
+.hero h1{font-size:clamp(34px,5vw,56px);margin:14px 0 20px}
+.hero p{font-size:20px;color:var(--soft);max-width:34rem}
+.grid-art{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:360px;margin-left:auto;width:100%}
+.grid-art i{aspect-ratio:1;border:2px solid var(--m);border-radius:3px;transition:background .5s}
+.grid-art i.f{background:var(--m)}
+main{max-width:1080px;margin:auto;padding:0 20px}
+section{padding:64px 0;border-top:1px solid var(--line)}
+.col{max-width:48rem}
+.num{font:800 15px Montserrat;color:var(--m);letter-spacing:.14em}
+section h2{font-size:clamp(30px,4.2vw,44px);margin:8px 0 18px}
+section h3{font-size:22px;margin:34px 0 10px}
+.lead{font-size:20px;color:var(--soft)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;margin:26px 0}
+.panel>h3:first-child{margin-top:0}
+.tag{display:inline-block;font:700 12px Montserrat;letter-spacing:.12em;text-transform:uppercase;color:var(--m);margin-bottom:10px}
+.btn{background:var(--m);color:#fff;border:0;border-radius:10px;padding:11px 20px;font-weight:700}
+.btn:hover{background:var(--m2)}.btn.ghost{background:transparent;color:var(--m);border:2px solid var(--m)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 16px;font-weight:600;text-align:left}
+.chip:hover{border-color:var(--m)}.chip.on{background:var(--m);border-color:var(--m);color:#fff}
+.out{margin-top:18px;border-left:5px solid var(--m);padding:6px 0 6px 18px;min-height:3.4em}
+.fade{animation:fade .45s}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;position:relative}
+.steps button{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:14px 6px;font:700 15px Montserrat;text-align:center}
+.steps button small{display:block;font:700 12px 'Open Sans';color:var(--m)}
+.steps button.on{background:var(--m);color:#fff;border-color:var(--m)}.steps button.on small{color:#fff}
+.steps button.done{border-color:var(--m)}
+.flips{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.flip{perspective:900px;height:190px;border:0;background:none;padding:0}
+.flip>div{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.on>div{transform:rotateY(180deg)}
+.flip span{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:22px;display:flex;flex-direction:column;justify-content:center;text-align:left}
+.flip .a{background:var(--card);border:2px solid var(--line);font:700 21px Montserrat}
+.flip .a em{font:700 12px 'Open Sans';letter-spacing:.12em;text-transform:uppercase;color:var(--m);font-style:normal;margin-bottom:8px}
+.flip .b{background:var(--m);color:#fff;transform:rotateY(180deg);font-weight:600;font-size:19px}
+.flip .b em{font:700 12px 'Open Sans';letter-spacing:.12em;text-transform:uppercase;opacity:.8;font-style:normal;margin-bottom:8px}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
+.match button{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left;font-weight:600}
+.match button.sel{border-color:var(--m);background:var(--tint)}
+.match button.ok{background:var(--m);color:#fff;border-color:var(--m);pointer-events:none}
+.match button.no{animation:shake .4s;border-color:#c0392b}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.prog{font:700 14px Montserrat;color:var(--m);margin-top:14px}
+.swaps{display:grid;gap:12px}
+.swap{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.swap .o{transition:.4s}.swap .n{opacity:.35;font-weight:700;color:var(--m);transition:.4s}
+.swap.on .o{text-decoration:line-through;opacity:.45}.swap.on .n{opacity:1}
+.sw{width:56px;height:30px;border-radius:30px;border:0;background:#c9bcc3;position:relative;transition:.3s}
+.sw:after{content:"";position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.3s}
+.swap.on .sw{background:var(--m)}.swap.on .sw:after{left:30px}
+input[type=range]{width:100%;accent-color:var(--m)}
+.lv{display:flex;justify-content:space-between;font:700 13px Montserrat;color:var(--soft);margin-top:4px}
+.msg{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:16px;position:relative}
+.msg:before{content:"";position:absolute;top:-8px;left:28px;width:14px;height:14px;background:#fff;border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
+.ladder{display:flex;align-items:flex-end;gap:8px;height:230px;margin:10px 0}
+.ladder button{flex:1;border:0;border-radius:10px 10px 0 0;background:var(--line);color:var(--ink);font-weight:700;padding:10px 6px;transition:.4s;text-align:center;font-size:14px;display:flex;align-items:flex-start;justify-content:center}
+.ladder button.on{background:var(--m);color:#fff}
+.week{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.day{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:14px 12px;text-align:left;min-height:150px}
+.day b{font:700 14px Montserrat;color:var(--m);display:block;margin-bottom:6px}.day span{font-size:15px;line-height:1.45;display:block}
+.day.on{background:var(--m);border-color:var(--m);color:#fff}.day.on b{color:#fff}
+.ring{display:flex;align-items:center;gap:16px;margin-top:16px;font-weight:600}
+.ring svg{width:64px;height:64px;transform:rotate(-90deg)}
+label{display:block;font:700 14px Montserrat;margin:16px 0 6px}
+input[type=text],input[type=date],textarea{width:100%;font:inherit;padding:11px 14px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:none;border-color:var(--m)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.big{font:800 28px Montserrat;color:var(--m)}
+.take{background:var(--m);color:#fff;border-radius:22px;padding:40px;margin:30px 0}
+.take .eyebrow{color:#fff;opacity:.85}.take p{font:700 clamp(22px,3vw,30px)/1.3 Montserrat;margin:12px 0 0}
+.acc{border-top:1px solid var(--line)}.acc:last-child{border-bottom:1px solid var(--line)}
+.acc button{width:100%;background:none;border:0;padding:18px 0;text-align:left;display:flex;justify-content:space-between;gap:12px;font:700 19px Montserrat}
+.acc button:after{content:"+";color:var(--m);font-size:26px;line-height:1}.acc.on button:after{content:"–"}
+.acc div{display:none;padding:0 0 18px;color:var(--soft)}.acc.on div{display:block;animation:fade .4s}
+.quiz .q{margin-bottom:28px}.quiz .q p{font-weight:700;margin:0 0 10px}
+.opts{display:grid;gap:8px}.opts button{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 16px;text-align:left}
+.opts button.right{background:#dff1e7;border-color:var(--ok)}.opts button.wrong{background:#f9e0dd;border-color:#c0392b}
+.fb{font-size:16px;margin-top:8px;color:var(--soft);min-height:1.4em}
+footer{padding:40px 20px 70px;text-align:center;color:var(--soft);font-size:15px}
+@media(max-width:760px){body{font-size:17px}.hero{grid-template-columns:1fr;padding-top:40px}.grid-art{margin:0;max-width:260px}
+.flips,.match,.two{grid-template-columns:1fr}.swap{grid-template-columns:1fr}.swap .sw{justify-self:start}
+.steps{grid-template-columns:1fr}.week{grid-template-columns:1fr 1fr}.take{padding:26px}.ladder{height:200px}.ladder button{font-size:12px;padding:8px 2px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<nav class="top"><div class="in"><b>MODULE 5</b>
+<a href="#s1">5.1 Mistakes</a><a href="#s2">5.2 Gaps</a><a href="#s3">5.3 Transfer</a><a href="#s4">5.4 Unlearning</a><a href="#s5">5.5 Style</a><a href="#s6">5.6 Resilience</a><a href="#plan">My plan</a><a href="#wrap">Wrap-up</a></div></nav>
+
+<header class="hero">
+ <div>
+  <h1>Module 5: Building Learning Agility and Adaptable Mindset</h1>
+  <p>New tools, new clients, new ways of doing things. Nobody feels ready for all of it, and that's completely normal. Here's how to find your feet quickly, without losing your confidence along the way.</p>
+ </div>
+ <div class="grid-art" id="art" aria-hidden="true"></div>
+</header>
+
+<main>
+<section id="s1">
+ <div class="col reveal"><div class="num">5.1</div><h2>Everyone slips. Here's what to do next</h2>
+ <p class="lead">Picture this: it's your third week on a new system and you've just realised you got something wrong. Your stomach drops. We've all been there.</p>
+ <p>Take a breath. Fix what you're allowed to fix, then get curious. What actually happened? What can it teach you? And what small change would stop it happening again? The people who grow fastest aren't the ones who never slip. They're the ones who learn from it quickly.</p></div>
+ <div class="panel reveal"><span class="tag">Activity · The recovery loop</span><h3>Walk through it with me, one stage at a time</h3>
+ <p style="margin-top:0;color:var(--soft)">Say your quality review comes back with a few of your case notes missing important details. Here's how you'd handle it.</p>
+ <div class="steps" id="steps"></div><div class="out" id="stepOut"></div></div>
+ <div class="col reveal"><h3>When someone gives you feedback</h3>
+ <p>Be honest: the first thing that pops into your head isn't always your best thought. Try swapping it for a question that gets you somewhere. Tap a card to flip it.</p></div>
+ <div class="flips reveal" id="flips"></div>
+ <div class="col reveal"><p style="margin-top:22px">A little rule of thumb: let them finish, ask for a real example, and walk away with one thing you'll actually do.</p></div>
+</section>
+
+<section id="s2">
+ <div class="col reveal"><div class="num">5.2</div><h2>First, work out what's really holding you back</h2>
+ <p class="lead">A gap is just the distance between what a task needs and what you can do right now. It's not a flaw, and it's often not the gap you'd first guess.</p>
+ <p>Not knowing a policy, freezing on something you do understand, and working more slowly than you'd like are three very different problems. Name the right one and you'll save yourself weeks of practising the wrong thing.</p></div>
+ <div class="panel reveal"><span class="tag">Activity · Gap finder</span><h3>Which of these sounds like your week?</h3>
+ <div class="chips" id="symp"></div><div class="out" id="sympOut">Pick the one that feels closest and I'll tell you what it usually means.</div></div>
+ <div class="col reveal"><p>Next time you feel stuck, ask yourself: is it the <b>knowledge</b>, the <b>practice</b>, the <b>attention to detail</b>, the <b>speed</b> or the <b>judgement</b>? Jot your answer down. You'll use it in your plan at the end.</p></div>
+</section>
+
+<section id="s3">
+ <div class="col reveal"><div class="num">5.3</div><h2>You're not starting from scratch</h2>
+ <p class="lead">A new assignment can make you feel like it's day one all over again. It isn't. You're carrying skills that go with you everywhere.</p>
+ <p>The trick is translating them: same strength, new setting. Just keep to the new team's approved standards while you do.</p></div>
+ <div class="panel reveal"><span class="tag">Activity · Skill match</span><h3>Match each skill to where it helps next</h3>
+ <div class="match" id="match"></div><div class="prog" id="matchProg">0 of 5 matched so far</div></div>
+ <div class="col reveal"><h3>What that looks like</h3>
+ <p>Say you've spent years answering customer enquiries and now you're helping out in quality assurance. You already know what worried customers sound like, so you'll spot service problems faster than most. Just make sure you learn the quality standards too, so your judgement follows the rulebook and not only your gut.</p></div>
+</section>
+
+<section id="s4">
+ <div class="col reveal"><div class="num">5.4</div><h2>Stay curious, and let go of what no longer works</h2>
+ <p class="lead">Our comfortable habits are the hardest ones to question. But when someone pitches a new idea, the best reply is rarely an instant yes or an instant no.</p>
+ <p>Ask what problem it's trying to solve and whether it would work here. If you can, try both ways and compare. Being open doesn't mean saying yes to everything. It means giving ideas a fair hearing.</p></div>
+ <div class="panel reveal"><span class="tag">Activity · Unlearning switches</span><h3>Flip each switch to say goodbye to the old habit</h3>
+ <div class="swaps" id="swaps"></div></div>
+ <div class="col reveal"><p>Here's the funny thing: learning the new way is the easy part. Remembering to stop doing the old way is where most of us trip up. A few things help:</p>
+ <ul><li>Notice what sets off the old habit.</li><li>Keep the approved tool one click away.</li><li>Every so often, check which method you actually used.</li></ul>
+ <p>One golden rule: if a procedure is mandatory, get sign-off before you change it.</p></div>
+</section>
+
+<section id="s5">
+ <div class="col reveal"><div class="num">5.5</div><h2>Say it the way they need to hear it</h2>
+ <p class="lead">The same facts can land really well or really badly depending on how you deliver them. Some people just want the headline. Others want to see the evidence.</p></div>
+ <div class="panel reveal"><span class="tag">Activity · Detail dial</span><h3>Slide the dial and watch one update change</h3>
+ <input type="range" id="dial" min="0" max="2" step="1" value="1" aria-label="Level of detail">
+ <div class="lv"><span>Headline</span><span>Balanced</span><span>Full detail</span></div>
+ <div class="msg fade" id="dialOut"></div><p class="prog" id="dialWho"></p></div>
+ <div class="panel reveal"><span class="tag">Activity · Style playbook</span><h3>Read the person, then adapt</h3>
+ <div class="chips" id="styles"></div><div class="out" id="styleOut">Tap a working style to see what helps.</div></div>
+ <div class="col reveal"><h3>And when the set-up changes</h3>
+ <p>Working solo, with another department or across time zones? Same basics apply. Agree who owns what, how you'll keep in touch and when to expect replies. Write decisions down where everyone can find them, and respect everyone's role.</p></div>
+</section>
+
+<section id="s6">
+ <div class="col reveal"><div class="num">5.6</div><h2>Bounce back, then build a rhythm</h2>
+ <p class="lead">Resilience isn't about never feeling wobbly. It's about getting your focus back a little faster each time.</p>
+ <p>Feeling frustrated or unsure while you learn something new is completely normal. Notice it, be kind to yourself, and if the pressure keeps building, talk to your team leader early. Asking for help is a strength, not a confession.</p></div>
+ <div class="panel reveal"><span class="tag">Activity · Confidence ladder</span><h3>Start small. Climb one rung at a time</h3>
+ <div class="ladder" id="ladder"></div><div class="out" id="ladOut">Tap the first rung to start climbing.</div></div>
+ <div class="panel reveal"><span class="tag">Activity · Your learning week</span><h3>Tick off each day as you go</h3>
+ <div class="week" id="week"></div>
+ <div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="#d9cfd4" stroke-width="4"/><circle id="ringC" cx="18" cy="18" r="15" fill="none" stroke="#B10F64" stroke-width="4" stroke-linecap="round" stroke-dasharray="94.2" stroke-dashoffset="94.2" style="transition:.6s"/></svg><span id="ringT">0 of 5 days done</span></div></div>
+</section>
+
+<section id="plan">
+ <div class="col reveal"><div class="num">YOUR TURN</div><h2>Now make it yours</h2>
+ <p class="lead">Choose one skill that would make a real difference for you. Whatever you write stays saved in this browser, so you can come back to it anytime.</p></div>
+ <div class="panel reveal">
+ <label for="pSkill">Skill I want to develop</label><input type="text" id="pSkill" placeholder="e.g. knowing when to escalate">
+ <div class="two">
+  <div><label>Where I am now: <span class="big" id="vNow">2</span> / 5</label><input type="range" id="pNow" min="1" max="5" value="2"></div>
+  <div><label>Where I want to be: <span class="big" id="vTar">4</span> / 5</label><input type="range" id="pTar" min="1" max="5" value="4"></div>
+ </div>
+ <p style="font-size:15px;color:var(--soft);margin:8px 0 0">1 = no experience · 2 = guided practice · 3 = independent routine work · 4 = complex work within your authority · 5 = consistent, able to guide others where authorised</p>
+ <label for="pAct">What I'm going to do</label><textarea id="pAct" rows="2"></textarea>
+ <label for="pMeas">How I'll know it's working</label><textarea id="pMeas" rows="2"></textarea>
+ <label for="pDate">When I'm aiming to get there</label><input type="date" id="pDate">
+ <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap"><button class="btn" id="pSave">Save my plan</button><button class="btn ghost" id="pClear">Clear</button></div>
+ <div class="out" id="pOut" style="display:none"></div></div>
+</section>
+
+<section id="wrap">
+ <div class="take reveal"><div class="eyebrow">Key takeaway</div>
+ <p>Learning agility means turning what you've experienced, and what people tell you, into better work next time.</p></div>
+ <div class="col reveal"><div class="num">WRAP-UP</div><h2>Five things to take back to work</h2>
+ <p class="lead">Being adaptable doesn't mean knowing everything. It means staying willing to learn, being able to adjust and taking responsibility along the way. Open each one and answer the question honestly, just for you.</p>
+ <div id="skills" style="margin-top:20px"></div></div>
+ <div class="panel reveal quiz" style="margin-top:44px"><span class="tag">Quick check</span><h3>Three quick ones to see how it landed</h3><div id="quiz"></div><div class="prog" id="quizScore"></div></div>
+</section>
+</main>
+<footer>Module 5 · Learning Agility. You've done the hard part. Well done!</footer>
+
+<script>
+const $=s=>document.querySelector(s),el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const out=(n,h)=>{n.innerHTML=h;n.classList.remove('fade');void n.offsetWidth;n.classList.add('fade')};
+const art=$('#art'),pat='101101010110111001110101011010100101'.split('');
+pat.forEach((p,i)=>{const c=el('i');art.append(c);if(p==='1')setTimeout(()=>c.classList.add('f'),300+i*70)});
+const secs=[...document.querySelectorAll('section')],links=[...document.querySelectorAll('nav a')];
+addEventListener('scroll',()=>{const h=document.documentElement;$('#bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+let cur=null;secs.forEach(s=>{if(s.getBoundingClientRect().top<160)cur=s.id});links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
+const on=links.find(a=>a.classList.contains('on'));if(on)on.scrollIntoView({inline:'center',block:'nearest'})},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(r=>io.observe(r));
+const ST=[["Identify","Spot it","First, get clear on what's wrong. Which cases are affected, and what's missing from them? No guessing, just a quick list."],
+["Analyse","Find the cause","Now ask why. Maybe you were writing notes from memory after a run of back-to-back calls. That's the real culprit, and it's not carelessness."],
+["Correct","Fix it","Fill in what's missing, but only where your role lets you edit. If you can't, tell your team leader and let them help."],
+["Apply","Change the habit","Here's the clever bit. Use the approved checklist before you close each case, so you're not relying on memory any more."],
+["Review","Check it stuck","A week later, look back at your next few cases. Are they complete? If yes, you've turned a slip into a safeguard."]];
+let seen=new Set();ST.forEach((s,i)=>{const b=el('button','',`${s[0]}<small>${s[1]}</small>`);b.onclick=()=>{[...$('#steps').children].forEach(x=>x.classList.remove('on'));b.classList.add('on');seen.add(i);for(let k=0;k<=i;k++)$('#steps').children[k].classList.add('done');out($('#stepOut'),`<b>${s[0]}.</b> ${s[2]}`+(seen.size==5?'<br><b style="color:var(--m)">And that\'s the loop. You\'ve turned a slip into a safeguard.</b>':''))};$('#steps').append(b)});
+out($('#stepOut'),'Tap <b>Identify</b> to get going.');
+[["“I already know how to do this.”","What has changed since I last did this, and what might I be missing?"],["“That isn't fair.”","Could we walk through one case together so I can see your view?"],["“I'm just bad at this.”","Which single skill would make the biggest difference right now?"],["“I'll simply try harder.”","What exactly will I do differently on my next case?"]].forEach(f=>{
+const b=el('button','flip',`<div><span class="a"><em>Automatic thought</em>${f[0]}</span><span class="b"><em>Better question</em>${f[1]}</span></div>`);b.onclick=()=>b.classList.toggle('on');$('#flips').append(b)});
+const GAP=[["“I didn't know that policy even existed.”","Knowledge gap","Read the policy, then work through a couple of worked examples."],
+["“I understand the method, but I freeze when I do it alone.”","Practical skill gap","Do guided practice until you can complete the task unaided."],
+["“I keep missing small details on cases.”","Accuracy gap","Add a final quality check before you submit."],
+["“My work is correct, but it takes too long.”","Efficiency gap","Map your workflow, then rehearse the functions you use most."],
+["“I can't tell which cases need escalating.”","Judgement gap","Compare sample cases against the escalation criteria and discuss them."]];
+GAP.forEach(g=>{const b=el('button','chip',g[0]);b.onclick=()=>{document.querySelectorAll('#symp .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');out($('#sympOut'),`<b style="color:var(--m)">${g[1]}.</b> ${g[2]}`)};$('#symp').append(b)});
+const MP=[["Active listening","Asking sharper follow-up questions in training"],["Data accuracy","Spotting inconsistencies in a report"],["Complaint handling","Seeing both sides of a disagreement"],["Case documentation","Capturing decisions and actions in meetings"],["Time management","Keeping project milestones on track"]];
+let selL=null,done=0;const sh=a=>[...a].sort(()=>Math.random()-.5);
+const L=MP.map((m,i)=>({t:m[0],i,s:'l'})),R=sh(MP.map((m,i)=>({t:m[1],i,s:'r'})));
+const mk=o=>{const b=el('button','',o.t);b.dataset.i=o.i;b.dataset.s=o.s;b.onclick=()=>{
+if(o.s==='l'){document.querySelectorAll('#match [data-s=l]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');selL=b;return}
+if(!selL){out($('#matchProg'),'Start by tapping a skill on the left.');return}
+if(selL.dataset.i===b.dataset.i){selL.classList.remove('sel');selL.classList.add('ok');b.classList.add('ok');selL=null;done++;$('#matchProg').textContent=done+' of 5 matched'+(done==5?'! Every one of your skills has a new home.':'')}
+else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),450)}};return b};
+const lc=el('div');lc.style.cssText='display:grid;gap:12px';const rc=lc.cloneNode();L.forEach(o=>lc.append(mk(o)));R.forEach(o=>rc.append(mk(o)));$('#match').append(lc,rc);
+[["Copying figures across several trackers","Using the built-in reporting function"],["Keeping many copies of a file on your desktop","Working from the shared repository"],["Emailing separate status updates","Updating the central task tracker"],["Following a checklist from last year","Opening the current approved version"]].forEach(s=>{
+const d=el('div','swap',`<div class="o">${s[0]}</div><button class="sw" aria-label="Switch habit"></button><div class="n">${s[1]}</div>`);d.querySelector('.sw').onclick=()=>d.classList.toggle('on');$('#swaps').append(d)});
+const DL=[["“Heads up: the report's running late. Two figures are still missing, so it'll be ready by 3 pm.”","Perfect for: a busy team leader who wants the bottom line first."],
+["“The report's nearly there, but I'm still waiting on two figures from Finance. As soon as they arrive I'll finish up, so you can expect it by 3 pm.”","Perfect for: most colleagues, who want to know what's happening and what's next."],
+["“The report's nearly complete. Two figures from Finance are still outstanding, and I asked them for confirmation this morning. I'm expecting them by 2 pm, and once I've double-checked them the report will be ready by 3 pm.”","Perfect for: someone who needs the full story before they trust the date."]];
+const dial=$('#dial'),upd=()=>{const d=DL[dial.value];out($('#dialOut'),d[0]);$('#dialWho').textContent=d[1]};dial.oninput=upd;upd();
+const SS=[["Direct","Skip the warm-up. Lead with the decision, the problem or what you need from them."],["Detailed","Give them the background, the numbers and the evidence."],["Visual","Show, don't tell. Use approved diagrams, screenshots or a simple table."],["Collaborative","Ask what they think and bring them into the conversation."],["Structured","Lay it out clearly: steps, an agenda and deadlines."],["Asynchronous","Write decisions down, mention the time zone and give people a fair amount of time to reply."]];
+SS.forEach(s=>{const b=el('button','chip',s[0]);b.onclick=()=>{document.querySelectorAll('#styles .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');out($('#styleOut'),`<b style="color:var(--m)">${s[0]} people.</b> ${s[1]}`)};$('#styles').append(b)});
+const LD=[["Write","Write a short update, just for yourself."],["Share","Share one point in a small group chat."],["Present","Give a quick two-minute update to the team."],["Lead","Take charge of one item in a meeting."],["Host","Host a whole meeting, when the time is right."]];
+LD.forEach((l,i)=>{const b=el('button','',l[0]);b.style.height=(34+i*16)+'%';b.onclick=()=>{[...$('#ladder').children].forEach((x,k)=>x.classList.toggle('on',k<=i));out($('#ladOut'),`<b>Rung ${i+1}: ${l[0]}.</b> ${l[1]}${i==4?' <b style="color:var(--m)">That\'s confidence built step by step, not forced.</b>':''}`)};$('#ladder').append(b)});
+const WK=[["Mon","Pick one thing you'd like to get better at."],["Tue","Read or watch something reliable about it."],["Wed","Try it out on a real task."],["Thu","Have another go on your own and see what stuck."],["Fri","Look back on your week, then choose your next focus."]];
+let wd=0;WK.forEach(w=>{const b=el('button','day',`<b>${w[0]}</b><span>${w[1]}</span>`);b.onclick=()=>{b.classList.toggle('on');wd=document.querySelectorAll('.day.on').length;$('#ringC').style.strokeDashoffset=94.2*(1-wd/5);$('#ringT').textContent=wd+' of 5 days done'+(wd==5?'. Great week!':'')};$('#week').append(b)});
+const K='m5plan',F=['pSkill','pNow','pTar','pAct','pMeas','pDate'];
+const show=()=>{const g=i=>$('#'+i).value;if(!g('pSkill'))return;const o=$('#pOut');o.style.display='block';o.innerHTML=`<b>Your plan:</b> grow <b style="color:var(--m)">${g('pSkill').replace(/</g,'&lt;')}</b> from ${g('pNow')} to ${g('pTar')} out of 5${g('pDate')?' by '+g('pDate'):''}.`};
+try{const s=JSON.parse(localStorage.getItem(K)||'null');if(s){F.forEach(f=>$('#'+f).value=s[f]||'');show()}}catch(e){}
+$('#pNow').oninput=()=>$('#vNow').textContent=$('#pNow').value;$('#pTar').oninput=()=>$('#vTar').textContent=$('#pTar').value;
+$('#vNow').textContent=$('#pNow').value;$('#vTar').textContent=$('#pTar').value;
+$('#pSave').onclick=()=>{const s={};F.forEach(f=>s[f]=$('#'+f).value);try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}if(!s.pSkill){const o=$('#pOut');o.style.display='block';o.textContent='Pop a skill in first.';return}show();$('#pOut').innerHTML+=' <span style="color:var(--ok);font-weight:700">Saved.</span>'};
+$('#pClear').onclick=()=>{F.forEach(f=>$('#'+f).value=f=='pNow'?2:f=='pTar'?4:'');$('#pNow').oninput();$('#pTar').oninput();$('#pOut').style.display='none';try{localStorage.removeItem(K)}catch(e){}};
+[["Change readiness","What is changing, and what can I prepare today?","Ask early, read the update notes and get your tools ready before the switch happens."],
+["Independent learning","What can I try on my own before asking for help?","Have a look in the approved guides first, then bring a specific question to your team."],
+["Client adaptability","Which standards and wording rules apply to this client?","The same enquiry might need a different tone, or a different check, for each client."],
+["Situational judgement","What comes first, and what needs checking?","Weigh up urgency and risk, and check before you act on a hunch."],
+["Learning agility","What did this teach me, and how will I improve?","End each experience with one change you'll genuinely make."]].forEach(s=>{
+const a=el('div','acc',`<button>${s[0]}: ${s[1]}</button><div>${s[2]}</div>`);a.querySelector('button').onclick=()=>a.classList.toggle('on');$('#skills').append(a)});
+const QZ=[["Your new client does things differently from your last project. What do you do?",["Stick with the old way. It worked before","Follow the approved procedure, and ask if you're unsure","Wait and see if anyone notices"],1,"Your experience is a great foundation, but approved procedures always come first."],
+["Feedback says your notes are incomplete. What's your best first move?",["Ask for a specific example","Say it was a one-off","Work faster"],0,"A real example turns fuzzy feedback into something you can act on."],
+["Your work is accurate but slow. Which gap is that?",["Knowledge","Efficiency","Judgement"],1,"Accurate but slow usually means your workflow needs a tune-up and you need more practice."]];
+let sc=0,an=0;QZ.forEach(q=>{const d=el('div','q',`<p>${q[0]}</p><div class="opts"></div><div class="fb"></div>`);q[1].forEach((o,i)=>{const b=el('button','',o);b.onclick=()=>{if(d.dataset.d)return;d.dataset.d=1;an++;const ok=i===q[2];if(ok)sc++;b.classList.add(ok?'right':'wrong');if(!ok)d.querySelectorAll('button')[q[2]].classList.add('right');d.querySelector('.fb').textContent=(ok?'Correct. ':'Not quite. ')+q[3];if(an==QZ.length)$('#quizScore').textContent='You got '+sc+' out of '+QZ.length+(sc==QZ.length?'. You\'ve really got this!':'. Have another look at the lessons above, then try again.')};d.querySelector('.opts').append(b)});$('#quiz').append(d)});
+</script>
+</body>
+</html>
+```
